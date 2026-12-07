@@ -5,14 +5,16 @@ import { componentTagger } from "lovable-tagger";
 import type { IncomingMessage, ServerResponse } from "node:http";
 
 // Match GitHub Pages' directory routing in development and production previews.
-function redirectSentinel(
+const standalonePages = new Set(["/sentinel", "/Riipen_Project_Case_study"]);
+
+function redirectStandalonePage(
   request: IncomingMessage,
   response: ServerResponse,
   next: () => void,
 ) {
   const url = new URL(request.url ?? "/", "http://localhost");
-  if (url.pathname !== "/sentinel") return next();
-  response.writeHead(308, { Location: `/sentinel/${url.search}` });
+  if (!standalonePages.has(url.pathname)) return next();
+  response.writeHead(308, { Location: `${url.pathname}/${url.search}` });
   response.end();
 }
 
@@ -24,6 +26,7 @@ export default defineConfig(({ mode }) => ({
       input: {
         main: path.resolve(__dirname, "index.html"),
         sentinel: path.resolve(__dirname, "sentinel/index.html"),
+        riipen: path.resolve(__dirname, "Riipen_Project_Case_study/index.html"),
       },
     },
   },
@@ -37,12 +40,12 @@ export default defineConfig(({ mode }) => ({
   plugins: [
     react(),
     {
-      name: "sentinel-directory-redirect",
+      name: "standalone-page-directory-redirect",
       configureServer(server: ViteDevServer) {
-        server.middlewares.use(redirectSentinel);
+        server.middlewares.use(redirectStandalonePage);
       },
       configurePreviewServer(server: PreviewServer) {
-        server.middlewares.use(redirectSentinel);
+        server.middlewares.use(redirectStandalonePage);
       },
     },
     mode === "development" && componentTagger(),
