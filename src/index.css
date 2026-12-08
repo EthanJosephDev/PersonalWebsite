@@ -96,3 +96,21 @@
 .animate-marquee {
   animation: marquee-x 30s linear infinite;
 }
+
+.portfolio-glass {
+  border: 1px solid rgb(255 255 255 / 11%);
+  background:
+    radial-gradient(ellipse at 12% 0%, rgb(215 228 255 / 8%), transparent 62%),
+    linear-gradient(150deg, rgb(29 30 35 / 94%), rgb(12 13 16 / 94%) 72%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 10%),
+    inset 0 -1px 0 rgb(255 255 255 / 3%), 0 12px 32px rgb(0 0 0 / 24%);
+  backdrop-filter: blur(20px) saturate(135%);
+  transition: border-color 200ms ease, box-shadow 200ms ease;
+}
+
+.portfolio-glass:hover,
+.portfolio-glass:focus-within {
+  border-color: rgb(222 233 255 / 21%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 15%),
+    inset 0 -1px 0 rgb(255 255 255 / 4%), 0 14px 34px rgb(0 0 0 / 32%);
+}

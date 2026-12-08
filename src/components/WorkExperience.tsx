@@ -37,11 +37,7 @@ const experiences: Experience[] = [
       src: donemakerLogo,
     },
     bullets: [
-      "Owned and shipped a full-stack analytics workflow, translating stakeholder requirements into production features across an existing React, Node.js, and Supabase codebase.",
-      "Built a server-side data pipeline integrating 4 independent systems (Google Search Console, SE Ranking, WordPress, Supabase) with URL normalization and structured aggregation to unify fragmented third-party data into a single application workflow.",
-      "Redesigned third-party API orchestration around on-demand execution, reducing third-party API calls by ~65% through 24-hour caching, request deduplication, rate-limit retries, and controlled request sequencing.",
-      "Developed a decision and recommendation layer combining 5+ independent signal types across performance, ranking, authority, backlink, and audit data into prioritized application outputs, with fault-tolerant handling that preserved usable results when individual upstream services failed.",
-      "Partnered directly with project stakeholders and a 3-person development team through feature demos, technical feedback, regression testing, Git-based review, and production handoff, ultimately shipping the workflow to the live application.",
+      "Built and shipped full-stack analytics features that help users track blog performance, generate reports, and find opportunities to improve their content.",
     ],
     stack: [
       "React",
@@ -58,11 +54,11 @@ const experiences: Experience[] = [
     id: "eclipse",
     role: "Founder & Organizer",
     company: "Eclipse Hackathons",
-    period: "August 2024 – November 2024",
+    period: "August 2024 – May 2025",
     location: "Ontario, Canada",
     type: "Leadership & Platform Engineering",
     link: {
-      url: "https://eclipse-hackathon.devpost.com/",
+      url: "https://eclipsehacks.devpost.com/",
       label: "View Devpost",
     },
     logo: {
@@ -70,8 +66,7 @@ const experiences: Experience[] = [
       src: eclipseLogo,
     },
     bullets: [
-      "Founded and led an 80+ participant hackathon across 15+ Ontario schools, securing HCLTech sponsorship and recruiting judges from AMD, Dropbox, Fractal Analytics, and SAP Concur.",
-      "Designed and developed the event's website, registration system, submission portal, automated email workflows, and backend application infrastructure supporting 80+ registered users with zero downtime during live judging.",
+      "Organized a hackathon spanning 15+ Ontario schools, secured HCLTech sponsorship, and recruited industry judges to evaluate 20+ projects.",
     ],
     stack: [
       "Full-Stack Web",
@@ -258,7 +253,7 @@ const WorkExperience = () => {
   return (
     <section
       id="experience"
-      className="relative border-y border-white/[0.07] bg-[#09090b] py-20 md:py-28"
+      className="relative border-y border-white/[0.07] py-20 md:py-28"
     >
       {/* Ambient background refraction light */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden">

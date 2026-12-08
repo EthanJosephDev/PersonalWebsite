@@ -43,22 +43,22 @@ const Hero = () => {
       <Navbar />
 
       {/* Background video */}
-      <div className="absolute inset-0 z-0 overflow-hidden">
+      <div className="absolute inset-0 -z-10 overflow-hidden bg-black">
         <video
-          src="/black-hole.mp4"
+          src="/black-hole-hero.mp4"
           poster="/black-hole.jpg"
           autoPlay
           muted
           loop
           playsInline
-          className="absolute top-1/2 left-1/2 min-w-full min-h-full -translate-x-1/2 -translate-y-1/2 object-cover"
+          className="absolute left-1/2 top-[min(-1svh,calc(22svh_-_15.5vw))] h-auto w-[max(100%,112svh)] max-w-none -translate-x-1/2 [mask-image:linear-gradient(black_66%,transparent_96%)]"
         />
         <div className="absolute inset-0 bg-black/20" />
         <div className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-bg to-transparent" />
       </div>
 
       {/* Content */}
-      <div className="relative z-10 flex-1 flex flex-col items-center justify-center text-center px-6">
+      <div className="relative z-10 flex-1 flex flex-col items-center justify-center text-center px-6 lg:pt-[9svh]">
         <h1 className="name-reveal text-6xl md:text-8xl lg:text-9xl font-display italic leading-[0.9] tracking-tight text-text-primary mb-6 mt-8">
           Ethan Joseph
         </h1>

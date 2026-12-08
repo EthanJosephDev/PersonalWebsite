@@ -1,9 +1,11 @@
 import { Link } from "react-router-dom";
+import Starfield from "@/components/Starfield";
 import Explorations from "@/components/Explorations";
 
 const Experimental = () => {
   return (
-    <main className="bg-bg min-h-screen">
+    <main className="relative isolate min-h-screen bg-bg">
+      <Starfield />
       {/* Lightweight top bar with a back link (no main navbar here) */}
       <div className="fixed top-0 left-0 right-0 z-50 flex justify-center pt-4 md:pt-6 px-4 pointer-events-none">
         <Link

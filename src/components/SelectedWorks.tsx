@@ -5,7 +5,7 @@ import {
   useTransform,
   useSpring,
 } from "framer-motion";
-import { ArrowUpRight, Award, Activity } from "lucide-react";
+import { ArrowUpRight, Award } from "lucide-react";
 import sentinelImage from "@/assets/sentinel.png";
 import safeguardImage from "@/assets/safeguard.png";
 
@@ -34,40 +34,15 @@ type Project = {
   metrics: Metric[];
 };
 
-const renderDescription = (text: string) => {
-  const parts = text.split(
-    /(~?\d+[%+]?|−\d+[%+]?|\b(?:50k\+ LOC|40\+ open-source repos|800 monthly visits|8 images per request|Best Use of Gemini API)\b)/g
-  );
-  return parts.map((part, i) => {
-    if (
-      /(~?\d+[%+]?|−\d+[%+]?|\b(?:50k\+ LOC|40\+ open-source repos|800 monthly visits|8 images per request|Best Use of Gemini API)\b)/.test(
-        part
-      )
-    ) {
-      return (
-        <span key={i} className="font-semibold text-neutral-100">
-          {part}
-        </span>
-      );
-    }
-    return <span key={i}>{part}</span>;
-  });
-};
-
 const projects: Project[] = [
   {
     slug: "sentinel-security-auditor",
     title: "Sentinel Security Auditor",
     category: "AI Security & Static Analysis",
     year: "Nov 2025 – Present",
-    badge: {
-      text: "~800 Monthly Scans · Live Production",
-      icon: Activity,
-      className: "border-cyan-400/30 bg-cyan-500/10 text-cyan-300 shadow-[0_0_15px_rgba(6,182,212,0.15)]",
-    },
     description:
-      "AI-driven application security auditor that analyzes local and GitHub repositories to generate structured vulnerability findings, attack-flow graphs, and remediation guidance. Scaled a production web app averaging ~800 monthly visits, compressed prompts across 50k+ LOC codebases to reduce token spend by 28%, reduced false positives by ~35% vs rule-only scanners (across 40+ open-source repos), and achieved a ~70% successful Git-patch fix application rate.",
-    stack: ["Python", "TypeScript", "Gemini API", "GitHub Actions", "Vercel"],
+      "A Gemini-powered security auditor that reviews GitHub repositories and suggests fixes. FastAPI and Amazon SQS queue scans triggered by pull request webhooks, while targeted code selection cuts median input tokens per scan by 28%.",
+    stack: ["Python", "FastAPI", "PostgreSQL", "Amazon SQS", "AWS Fargate", "Gemini API"],
     image: sentinelImage,
     gradient: "from-blue-600/30 via-indigo-600/20 to-transparent",
     accentColor: "text-blue-400",
@@ -75,9 +50,9 @@ const projects: Project[] = [
     glowColor: "rgba(59, 130, 246, 0.15)",
     liveUrl: "https://sentinelauditor.vercel.app/",
     metrics: [
-      { value: "−35%", label: "False Positives", subtext: "vs rule-only scanners" },
-      { value: "~70%", label: "Git Patch Success", subtext: "Automated fix application" },
-      { value: "~800", label: "Monthly Scans", subtext: "Active production traffic" },
+      { value: "1,000+", label: "Monthly Visits" },
+      { value: "<100 ms", label: "p95 Webhook Response", subtext: "Down from 1.8 s" },
+      { value: "31%", label: "Lower Worker Compute Cost", subtext: "Per 1,000 completed scans" },
     ],
   },
   {
@@ -91,7 +66,7 @@ const projects: Project[] = [
       className: "border-amber-400/30 bg-amber-500/10 text-amber-300 shadow-[0_0_15px_rgba(245,158,11,0.15)]",
     },
     description:
-      "Built and deployed an AI safety application that analyzes environmental images to identify hazards and generate structured risk reports. Engineered a Gemini vision pipeline with normalized JSON outputs supporting up to 8 images per request and context-aware follow-up analysis, with client-side image compression reducing payload sizes by ~60% before serverless inference.",
+      "Turns photos of a work environment into structured hazard reports. Gemini analyzes up to eight images together and uses that context to answer follow-up questions. Client-side compression shrinks images before serverless inference.",
     stack: ["JavaScript", "React", "Tailwind CSS", "Flask", "Gemini API", "Vercel"],
     image: safeguardImage,
     gradient: "from-emerald-600/30 via-teal-600/20 to-transparent",
@@ -99,9 +74,8 @@ const projects: Project[] = [
     accentBorder: "border-emerald-500/30",
     glowColor: "rgba(16, 185, 129, 0.15)",
     metrics: [
-      { value: "Winner", label: "Best Gemini API", subtext: "MacHacks Hackathon Award" },
-      { value: "−60%", label: "Payload Reduced", subtext: "Client-side image compression" },
-      { value: "8 Imgs", label: "Vision Pipeline", subtext: "Normalized JSON output schema" },
+      { value: "−60%", label: "Average Payload Size", subtext: "Client-side image compression" },
+      { value: "8", label: "Images per Request", subtext: "Structured JSON reports" },
     ],
   },
 ];
@@ -139,7 +113,7 @@ const ProjectCard = ({
           opacity,
           top: `calc(10% + ${index * 24}px)`,
         }}
-        className="group relative w-full max-w-[1060px] overflow-hidden rounded-3xl border border-white/[0.09] bg-[#0c0c0e]/95 p-6 sm:p-8 md:p-10 shadow-[0_20px_60px_rgba(0,0,0,0.7)] backdrop-blur-xl transition-all duration-400 hover:border-white/[0.18]"
+        className="portfolio-glass group relative w-full max-w-[1060px] overflow-hidden rounded-3xl p-6 sm:p-8 md:p-10"
       >
         {/* Subtle Ambient Accent Glow */}
         <div
@@ -159,10 +133,6 @@ const ProjectCard = ({
                 </span>
                 <span className="text-neutral-600">•</span>
                 <span className="font-mono text-neutral-400">{project.year}</span>
-                <span className="text-neutral-600">•</span>
-                <span className="font-mono text-neutral-400">
-                  0{index + 1} / 0{total}
-                </span>
               </div>
 
               {/* Status / Recognition Badge if present */}
@@ -182,16 +152,16 @@ const ProjectCard = ({
 
               {/* Description */}
               <p className="mt-3 text-sm leading-relaxed text-neutral-300 sm:text-[14px]">
-                {renderDescription(project.description)}
+                {project.description}
               </p>
             </div>
 
             {/* Metrics Grid */}
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+            <div className={`grid grid-cols-2 gap-3 ${project.metrics.length === 3 ? "sm:grid-cols-3" : ""}`}>
               {project.metrics.map((m) => (
                 <div
                   key={m.label}
-                  className="rounded-2xl border border-white/[0.06] bg-white/[0.02] p-3.5 sm:p-4 transition-colors hover:border-white/15 hover:bg-white/[0.04]"
+                  className="rounded-2xl border border-white/[0.08] bg-gradient-to-br from-white/[0.055] to-white/[0.015] p-3.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] sm:p-4"
                 >
                   <span className="font-display text-2xl font-bold italic tracking-tight text-white sm:text-3xl">
                     {m.value}
@@ -229,7 +199,7 @@ const ProjectCard = ({
                   whileHover={{ scale: 1.03 }}
                   whileTap={{ scale: 0.97 }}
                   transition={{ type: "spring", stiffness: 350, damping: 20 }}
-                  className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl border border-blue-500/30 bg-blue-500/10 px-4 py-2.5 text-xs font-semibold text-blue-200 transition-all duration-300 hover:border-blue-400/60 hover:bg-blue-500/20 hover:text-white hover:shadow-[0_0_20px_rgba(59,130,246,0.25)]"
+                  className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full border border-white/15 bg-gradient-to-b from-white/10 to-white/[0.04] px-4 py-2.5 text-xs font-semibold text-neutral-100 shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] transition-colors hover:border-white/30 hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4"
                 >
                   <span>View Live Site</span>
                   <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -271,26 +241,11 @@ const SelectedWorks = () => {
   });
 
   return (
-    <section id="projects" ref={containerRef} className="relative bg-[#09090b] py-20 md:py-28">
+    <section id="projects" ref={containerRef} className="relative py-20 md:py-28">
       <div className="relative mx-auto w-full max-w-[1060px] px-6 sm:px-8 md:px-12">
-        {/* Section Header */}
-        <div className="mb-12 md:mb-16">
-          <div className="flex items-center gap-3">
-            <span className="text-xs font-semibold uppercase tracking-[0.25em] text-neutral-400">
-              Selected Work
-            </span>
-          </div>
-
-          <div className="mt-3 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-            <h2 className="text-3xl font-semibold tracking-tight text-neutral-100 sm:text-4xl md:text-5xl">
-              Featured <span className="font-display italic text-neutral-300 font-normal">projects.</span>
-            </h2>
-
-            <p className="max-w-xs text-xs leading-relaxed text-neutral-400 sm:text-sm">
-              Production AI tooling, security static analysis, and multi-modal computer vision applications.
-            </p>
-          </div>
-        </div>
+        <h2 className="mb-6 text-3xl font-semibold tracking-tight text-neutral-100 sm:text-4xl md:mb-10 md:text-5xl">
+          Featured <span className="font-display font-normal italic text-neutral-300">projects.</span>
+        </h2>
 
         {/* Fluid Stacking Cards Container */}
         <div className="relative">

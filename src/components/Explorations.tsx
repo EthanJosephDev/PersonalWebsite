@@ -133,7 +133,7 @@ const Explorations = () => {
 
   return (
     <>
-      <section id="explorations" ref={sectionRef} className="relative bg-bg min-h-[300vh] w-full">
+      <section id="explorations" ref={sectionRef} className="relative min-h-[300vh] w-full">
         {/* Layer 1: Pinned center content */}
         <div
           ref={contentRef}

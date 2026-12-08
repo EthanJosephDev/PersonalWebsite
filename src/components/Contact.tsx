@@ -30,9 +30,9 @@ const Contact = () => {
   }, []);
 
   return (
-    <section id="contact" className="relative bg-bg pt-16 md:pt-20 pb-8 md:pb-12 overflow-hidden">
+    <section id="contact" className="relative pt-16 md:pt-20 pb-8 md:pb-12 overflow-hidden">
       {/* Background video */}
-      <div className="absolute inset-0 w-full h-full z-0 overflow-hidden">
+      <div className="absolute inset-0 w-full h-full -z-10 overflow-hidden">
         <video
           src="/black-hole.mp4"
           poster="/black-hole.jpg"
