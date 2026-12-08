@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from "react";
 import { Sparkles } from "lucide-react";
 import "./Starfield.css";
 
-const motionQuery = "(prefers-reduced-motion: reduce)";
 const motionPreference = "portfolio:animate-stars";
 
 const layers = [
@@ -58,24 +57,14 @@ const makeSprite = (color: string, glint: boolean) => {
 
 const Starfield = () => {
   const fieldRef = useRef<HTMLDivElement>(null);
-  const [prefersReducedMotion, setPrefersReducedMotion] = useState(
-    () => typeof window !== "undefined" && window.matchMedia(motionQuery).matches,
-  );
   const [animateStars, setAnimateStars] = useState(() => {
     try {
-      return window.sessionStorage.getItem(motionPreference) === "true";
+      const saved = window.localStorage.getItem(motionPreference) ?? window.sessionStorage.getItem(motionPreference);
+      return saved !== "false";
     } catch {
-      return false;
+      return true;
     }
   });
-  const reduceMotion = prefersReducedMotion && !animateStars;
-
-  useEffect(() => {
-    const motion = window.matchMedia(motionQuery);
-    const onChange = () => setPrefersReducedMotion(motion.matches);
-    motion.addEventListener("change", onChange);
-    return () => motion.removeEventListener("change", onChange);
-  }, []);
 
   useEffect(() => {
     const field = fieldRef.current;
@@ -89,7 +78,7 @@ const Starfield = () => {
     let tileWidth = 0;
     let tileHeight = 0;
     let pixelRatio = 0;
-    let target = reduceMotion ? 0 : window.scrollY;
+    let target = animateStars ? window.scrollY : 0;
     let camera = target;
     let velocity = 0;
     let previousTime = 0;
@@ -180,7 +169,7 @@ const Starfield = () => {
 
     const observer = new ResizeObserver(resize);
     observer.observe(field);
-    if (!reduceMotion) window.addEventListener("scroll", onScroll, { passive: true });
+    if (animateStars) window.addEventListener("scroll", onScroll, { passive: true });
     resize();
 
     return () => {
@@ -188,13 +177,13 @@ const Starfield = () => {
       observer.disconnect();
       window.removeEventListener("scroll", onScroll);
     };
-  }, [reduceMotion]);
+  }, [animateStars]);
 
   const toggleMotion = () => {
     const next = !animateStars;
     setAnimateStars(next);
     try {
-      window.sessionStorage.setItem(motionPreference, String(next));
+      window.localStorage.setItem(motionPreference, String(next));
     } catch {
       // The toggle still works for the current page when storage is unavailable.
     }
@@ -202,24 +191,22 @@ const Starfield = () => {
 
   return (
     <>
-      <div ref={fieldRef} data-motion={reduceMotion ? "off" : "on"} aria-hidden="true" className="starfield pointer-events-none fixed inset-0 z-0 overflow-hidden">
+      <div ref={fieldRef} data-motion={animateStars ? "on" : "off"} aria-hidden="true" className="starfield pointer-events-none fixed inset-0 z-0 overflow-hidden">
         {layers.map((layer) => (
           <div className="starfield-plane" key={layer.drift}>
             <div className="starfield-track" />
           </div>
         ))}
       </div>
-      {prefersReducedMotion && (
-        <button
-          type="button"
-          aria-pressed={animateStars}
-          onClick={toggleMotion}
-          className="fixed bottom-4 right-4 z-40 inline-flex items-center gap-2 rounded-full border border-white/15 bg-black/80 px-3 py-2 text-xs text-neutral-200 backdrop-blur-md transition-colors hover:bg-neutral-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 aria-pressed:border-sky-200/40 aria-pressed:text-sky-100"
-        >
-          <Sparkles aria-hidden="true" className="size-3.5" />
-          Animate stars
-        </button>
-      )}
+      <button
+        type="button"
+        aria-pressed={animateStars}
+        onClick={toggleMotion}
+        className="fixed bottom-4 right-4 z-40 inline-flex items-center gap-2 rounded-full border border-white/15 bg-black/80 px-3 py-2 text-xs text-neutral-200 backdrop-blur-md transition-colors hover:bg-neutral-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 aria-pressed:border-sky-200/40 aria-pressed:text-sky-100"
+      >
+        <Sparkles aria-hidden="true" className="size-3.5" />
+        Animate stars
+      </button>
     </>
   );
 };
